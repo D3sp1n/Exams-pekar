@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пекарня «Рум'яна» — Свіжа випічка щодня</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon">🥐</span>
+        <div>
+          <span class="logo__name">Рум'яна</span>
+          <span class="logo__tagline">Пекарня · з 1998 року</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="#menu" class="nav__link">Меню</a>
+        <a href="#about" class="nav__link">Про нас</a>
+        <a href="#delivery" class="nav__link">Доставка</a>
+        <a href="#contacts" class="nav__link">Контакти</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart-btn" id="cartBtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-btn__badge" id="cartCount">0</span>
+        </button>
+        <a href="#order" class="btn-primary">Замовити</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ГОЛОВНИЙ БАНЕР -->
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="hero__chip">🌾 Свіжо щодня з 7:00</span>
+        <h1 class="hero__title">Випічка з душею,<br/>як у бабусі</h1>
+        <p class="hero__desc">
+          Понад 25 років ми печемо хліб, булочки та торти за власними рецептами.
+          Тільки натуральні інгредієнти, ніяких консервантів.
+        </p>
+        <div class="hero__btns">
+          <a href="#menu" class="btn-primary btn--lg">Переглянути меню</a>
+          <a href="#about" class="btn-ghost btn--lg">Наша історія</a>
+        </div>
+        <div class="hero__trust">
+          <div class="trust-item"><strong>25+</strong><span>років досвіду</span></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><strong>80+</strong><span>позицій меню</span></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><strong>4.9 ⭐</strong><span>рейтинг</span></div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__circle">
+          <div class="hero__emoji-main">🍞</div>
+          <div class="hero__float hero__float--1">🥐</div>
+          <div class="hero__float hero__float--2">🎂</div>
+          <div class="hero__float hero__float--3">🧁</div>
+          <div class="hero__float hero__float--4">🥖</div>
+        </div>
+        <div class="hero__pill hero__pill--top">
+          <span class="dot dot--green"></span> Готово до видачі
+        </div>
+        <div class="hero__pill hero__pill--bot">
+          🚴 Доставка за 60 хв
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СМУЖКА КАТЕГОРІЙ -->
+  <section class="cats-strip">
+    <div class="container cats-strip__inner">
+      <button class="cat-chip cat-chip--active" data-cat="all">Все меню</button>
+      <button class="cat-chip" data-cat="bread">🍞 Хліб</button>
+      <button class="cat-chip" data-cat="bun">🥐 Здоба</button>
+      <button class="cat-chip" data-cat="cake">🎂 Торти</button>
+      <button class="cat-chip" data-cat="pastry">🧁 Тістечка</button>
+      <button class="cat-chip" data-cat="cookie">🍪 Печиво</button>
+      <button class="cat-chip" data-cat="bread">🥖 Багети</button>
+    </div>
+  </section>
+
+  <!-- МЕНЮ -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Наше меню</h2>
+          <p class="section-sub">Виробляємо щодня невеликими партіями</p>
+        </div>
+        <div class="menu__search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a0826d" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Пошук у меню…" />
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+
+        <article class="product-card" data-cat="bread">
+          <div class="product-card__top">
+            <div class="product-card__emoji">🍞</div>
+            <span class="badge badge--hit">Хіт</span>
+            <button class="fav-btn" title="Улюблене">♡</button>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Житній хліб із насінням</h3>
+            <p class="product-card__meta">450 г · Без дріжджів · Цільнозерновий</p>
+            <div class="product-card__rating">
+              <span class="stars">★★★★★</span>
+              <span>4.9 (127 відгуків)</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="price">89 грн</span>
+            <button class="btn-add" data-name="Житній хліб" data-price="89">+ Додати</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-cat="bun">
+          <div class="product-card__top">
+            <div class="product-card__emoji">🥐</div>
+            <span class="badge badge--new">Новинка</span>
+            <button class="fav-btn fav-btn--active">♥</button>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Масляний круасан з мигдалем</h3>
+            <p class="product-card__meta">90 г · 1 шт · Щодня до 12:00</p>
+            <div class="product-card__rating">
+              <span class="stars">★★★★★</span>
+              <span>5.0 (84 відгуки)</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="price">55 грн</span>
+            <button class="btn-add" data-name="Круасан мигдаль" data-price="55">+ Додати</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-cat="cake">
+          <div class="product-card__top">
+            <div class="product-card__emoji">🎂</div>
+            <button class="fav-btn">♡</button>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Торт «Медовик» класичний</h3>
+            <p class="product-card__meta">1 кг · На замовлення за добу</p>
+            <div class="product-card__rating">
+              <span class="stars">★★★★★</span>
+              <span>4.8 (56 відгуків)</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="price">380 грн</span>
+            <button class="btn-add" data-name="Торт Медовик" data-price="380">+ Додати</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-cat="pastry">
+          <div class="product-card__top">
+            <div class="product-card__emoji">🧁</div>
+            <span class="badge badge--sale">−20%</span>
+            <button class="fav-btn">♡</button>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Капкейк «Ванільний сон»</h3>
+            <p class="product-card__meta">120 г · 1 шт · Веганський</p>
+            <div class="product-card__rating">
+              <span class="stars">★★★★★</span>
+              <span>4.8 (203 відгуки)</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <div class="price-wrap">
+              <span class="price-old">60 грн</span>
+              <span class="price">48 грн</span>
+            </div>
+            <button class="btn-add" data-name="Капкейк Ванільний" data-price="48">+ Додати</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-cat="bread">
+          <div class="product-card__top">
+            <div class="product-card__emoji">🥖</div>
+            <button class="fav-btn">♡</button>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Французький багет хрусткий</h3>
+            <p class="product-card__meta">250 г · Щодня до 14:00</p>
+            <div class="product-card__rating">
+              <span class="stars">★★★★☆</span>
+              <span>4.6 (91 відгук)</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="price">45 грн</span>
+            <button class="btn-add" data-name="Французький багет" data-price="45">+ Додати</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-cat="cookie">
+          <div class="product-card__top">
+            <div class="product-card__emoji">🍪</div>
+            <span class="badge badge--hit">Хіт</span>
+            <button class="fav-btn">♡</button>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Печиво шоколадне з горіхами</h3>
+            <p class="product-card__meta">200 г · Без глютену</p>
+            <div class="product-card__rating">
+              <span class="stars">★★★★★</span>
+              <span>5.0 (312 відгуків)</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="price">95 грн</span>
+            <button class="btn-add" data-name="Печиво шоколадне" data-price="95">+ Додати</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-cat="pastry">
+          <div class="product-card__top">
+            <div class="product-card__emoji">🍰</div>
+            <button class="fav-btn">♡</button>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Тістечко «Тірамісу» порційне</h3>
+            <p class="product-card__meta">150 г · 1 шт</p>
+            <div class="product-card__rating">
+              <span class="stars">★★★★★</span>
+              <span>4.9 (178 відгуків)</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="price">120 грн</span>
+            <button class="btn-add" data-name="Тірамісу" data-price="120">+ Додати</button>
+          </div>
+        </article>
+
+        <article class="product-card product-card--out" data-cat="bun">
+          <div class="product-card__top">
+            <div class="product-card__emoji product-card__emoji--dim">🫓</div>
+            <span class="badge badge--out">Закінчився</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Лаваш тонкий із зеленню</h3>
+            <p class="product-card__meta">300 г · Очікується завтра</p>
+            <div class="product-card__rating">
+              <span class="stars">★★★★☆</span>
+              <span>4.5 (44 відгуки)</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="price price--muted">65 грн</span>
+            <button class="btn-notify">Сповістити</button>
+          </div>
+        </article>
+
+      </div><!-- /сітка товарів -->
+    </div>
+  </section>
+
+  <!-- ПРО НАС -->
+  <section class="about" id="about">
+    <div class="container about__inner">
+      <div class="about__visual">
+        <div class="about__img-box">
+          <div class="about__emoji-big">👩‍🍳</div>
+          <div class="about__badge">Засновано 1998</div>
+        </div>
+      </div>
+      <div class="about__content">
+        <span class="about__label">Наша історія</span>
+        <h2 class="section-title">Пекарня з традиціями,<br/>яким понад 25 років</h2>
+        <p>Пекарня «Рум'яна» заснована Дяченко Олексієм у 1998 році у Полтаві. Починаючи з маленької домашньої кухні, ми виросли в улюблену місцеву пекарню — але зберегли рецепти та підхід незмінними.</p>
+        <p>Ми не використовуємо поліпшувачі та консерванти. Кожен виріб — результат ручної праці та перевіреної рецептури. Наш хліб виготовляється на заквасці, якій вже 12 років.</p>
+        <div class="about__features">
+          <div class="feature">
+            <span class="feature__icon">🌾</span>
+            <div><strong>Природні інгредієнти</strong><p>Борошно від місцевих млинів, яйця від фермерів Полтавщини</p></div>
+          </div>
+          <div class="feature">
+            <span class="feature__icon">🕐</span>
+            <div><strong>Свіжо кожного ранку</strong><p>Перша партія виходить з печі о 6:30 — до відкриття</p></div>
+          </div>
+          <div class="feature">
+            <span class="feature__icon">💛</span>
+            <div><strong>З любов'ю до деталей</strong><p>Торти та тістечка прикрашаємо вручну, кожне — унікальне</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЯК ЗАМОВИТИ -->
+  <section class="how" id="order">
+    <div class="container">
+      <h2 class="section-title" style="text-align:center">Як замовити</h2>
+      <p class="section-sub" style="text-align:center;margin-bottom:2.5rem">Три прості кроки — і свіжа випічка вже їде до вас</p>
+      <div class="how__steps">
+        <div class="how__step">
+          <div class="step-num">1</div>
+          <div class="step-emoji">🛒</div>
+          <h4>Оберіть товари</h4>
+          <p>Переглядайте меню, додавайте позиції в кошик. Можна вказати побажання до замовлення.</p>
+        </div>
+        <div class="how__arrow">→</div>
+        <div class="how__step">
+          <div class="step-num">2</div>
+          <div class="step-emoji">📍</div>
+          <h4>Вкажіть адресу</h4>
+          <p>Доставка по місту або самовивіз із нашої пекарні на вул. Соборності, 12.</p>
+        </div>
+        <div class="how__arrow">→</div>
+        <div class="how__step">
+          <div class="step-num">3</div>
+          <div class="step-emoji">🚴</div>
+          <h4>Отримайте замовлення</h4>
+          <p>Доставка протягом 60 хвилин. Сплата готівкою або карткою при отриманні.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ІНФОРМАЦІЯ ПРО ДОСТАВКУ -->
+  <section class="delivery" id="delivery">
+    <div class="container delivery__inner">
+      <div class="delivery__card">
+        <span class="delivery__icon">🚴</span>
+        <h4>Доставка</h4>
+        <p>По Полтаві — від 49 грн</p>
+        <p>Безкоштовно від 500 грн</p>
+        <p>Час: 9:00 – 20:00</p>
+      </div>
+      <div class="delivery__card">
+        <span class="delivery__icon">🏪</span>
+        <h4>Самовивіз</h4>
+        <p>вул. Соборності, 12</p>
+        <p>Пн–Сб: 7:00 – 20:00</p>
+        <p>Нд: 8:00 – 18:00</p>
+      </div>
+      <div class="delivery__card">
+        <span class="delivery__icon">🎂</span>
+        <h4>Замовлення тортів</h4>
+        <p>За 24 години наперед</p>
+        <p>Від 380 грн</p>
+        <p>Будь-який дизайн</p>
+      </div>
+      <div class="delivery__card">
+        <span class="delivery__icon">💳</span>
+        <h4>Оплата</h4>
+        <p>Готівка при отриманні</p>
+        <p>Картка Visa / Mastercard</p>
+        <p>Monobank / Privat24</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТИ -->
+  <section class="contacts" id="contacts">
+    <div class="container contacts__inner">
+      <div class="contacts__info">
+        <h2 class="section-title">Контакти</h2>
+        <div class="contact-row">
+          <span>📍</span>
+          <div><strong>Адреса</strong><p>м. Київ, вул. Соборності, 12</p></div>
+        </div>
+        <div class="contact-row">
+          <span>📞</span>
+          <div><strong>Телефон / Viber / WhatsApp</strong><p>+38 (066) 123-45-67</p></div>
+        </div>
+        <div class="contact-row">
+          <span>✉️</span>
+          <div><strong>Email</strong><p>hello@rumyana.ua</p></div>
+        </div>
+        <div class="contact-row">
+          <span>🕐</span>
+          <div><strong>Графік роботи</strong><p>Пн–Сб 7:00–20:00 · Нд 8:00–18:00</p></div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">Telegram</a>
+        </div>
+      </div>
+      <div class="contacts__map">
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>вул. Соборності, 12<br/>м. Київ</p>
+          <a href="#" class="btn-primary" style="margin-top:1rem">Відкрити в Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПІДВАЛ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span style="font-size:2rem">🥐</span>
+        <span class="footer__name">Рум'яна</span>
+        <p>Свіжа випічка з любов'ю · Полтава · з 1998 р.</p>
+      </div>
+      <div class="footer__links">
+        <h5>Меню</h5>
+        <a href="#">Хліб</a><a href="#">Здоба</a><a href="#">Торти</a><a href="#">Тістечка</a>
+      </div>
+      <div class="footer__links">
+        <h5>Інформація</h5>
+        <a href="#">Про пекарню</a><a href="#">Склад і алергени</a><a href="#">Доставка</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Пекарня «Рум'яна». Всі права захищені.</p>
+    </div>
+  </footer>
+
+  <!-- БІЧНА ПАНЕЛЬ КОШИКА -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h3>🛒 Кошик</h3>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Кошик порожній</p>
+    </div>
+    <div class="cart-drawer__footer" id="cartFooter" style="display:none">
+      <div class="cart-row"><span>Сума</span><span id="cartSubtotal">0 грн</span></div>
+      <div class="cart-row"><span>Доставка</span><span>49 грн</span></div>
+      <div class="cart-row cart-row--total"><span>До оплати</span><span id="cartTotal">49 грн</span></div>
+      <a href="#order" class="btn-primary btn--full" id="cartCheckout">Оформити замовлення →</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
